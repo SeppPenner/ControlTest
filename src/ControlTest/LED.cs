@@ -64,7 +64,9 @@ public partial class Led : UserControl
     /// <summary>
     /// Gets or sets the caption.
     /// </summary>
+#pragma warning disable WFO1000 // Fehlende Codeserialisierungskonfiguration für Eigenschafteninhalt
     public string Caption
+#pragma warning restore WFO1000 // Fehlende Codeserialisierungskonfiguration für Eigenschafteninhalt
     {
         get => this.caption;
         set
@@ -77,7 +79,9 @@ public partial class Led : UserControl
     /// <summary>
     /// Gets or sets the caption position.
     /// </summary>
+#pragma warning disable WFO1000 // Fehlende Codeserialisierungskonfiguration für Eigenschafteninhalt
     public ECaptionPosition CaptionPosition
+#pragma warning restore WFO1000 // Fehlende Codeserialisierungskonfiguration für Eigenschafteninhalt
     {
         get => this.captionPosition;
         set
@@ -90,7 +94,9 @@ public partial class Led : UserControl
     /// <summary>
     /// Gets or sets the font.
     /// </summary>
+#pragma warning disable WFO1000 // Fehlende Codeserialisierungskonfiguration für Eigenschafteninhalt
     public new Font Font
+#pragma warning restore WFO1000 // Fehlende Codeserialisierungskonfiguration für Eigenschafteninhalt
     {
         get => this.font;
         set
@@ -103,7 +109,9 @@ public partial class Led : UserControl
     /// <summary>
     /// Gets or sets the LED color.
     /// </summary>
+#pragma warning disable WFO1000 // Fehlende Codeserialisierungskonfiguration für Eigenschafteninhalt
     public EColor LedColor
+#pragma warning restore WFO1000 // Fehlende Codeserialisierungskonfiguration für Eigenschafteninhalt
     {
         get => this.ledColor;
         set
@@ -116,7 +124,9 @@ public partial class Led : UserControl
     /// <summary>
     /// Gets or sets the state.
     /// </summary>
+#pragma warning disable WFO1000 // Fehlende Codeserialisierungskonfiguration für Eigenschafteninhalt
     public EState State
+#pragma warning restore WFO1000 // Fehlende Codeserialisierungskonfiguration für Eigenschafteninhalt
     {
         get => this.state;
         set
@@ -132,7 +142,9 @@ public partial class Led : UserControl
     /// <summary>
     /// Gets or sets the shape.
     /// </summary>
+#pragma warning disable WFO1000 // Fehlende Codeserialisierungskonfiguration für Eigenschafteninhalt
     public EShape Shape
+#pragma warning restore WFO1000 // Fehlende Codeserialisierungskonfiguration für Eigenschafteninhalt
     {
         get => this.shape;
         set
@@ -145,7 +157,9 @@ public partial class Led : UserControl
     /// <summary>
     /// Gets or sets a value indicating whether the LED is on or off.
     /// </summary>
+#pragma warning disable WFO1000 // Fehlende Codeserialisierungskonfiguration für Eigenschafteninhalt
     public bool BooleanState
+#pragma warning restore WFO1000 // Fehlende Codeserialisierungskonfiguration für Eigenschafteninhalt
     {
         get => this.State == EState.StateOn;
         set => this.State = value ? EState.StateOn : EState.StateOff;
