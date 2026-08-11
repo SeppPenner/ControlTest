@@ -55,10 +55,12 @@ public partial class Led : UserControl
     /// </summary>
     public Led()
     {
+        this.InitializeComponent();
         this.SetStyle(ControlStyles.AllPaintingInWmPaint, true);
         this.SetStyle(ControlStyles.DoubleBuffer, true);
         this.SetStyle(ControlStyles.ResizeRedraw, true);
         this.SetStyle(ControlStyles.UserPaint, true);
+        this.Redraw();
     }
 
     /// <summary>

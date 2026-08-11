@@ -103,7 +103,7 @@ public class LedActionList : DesignerActionList
         sortedActionItems.Add(new DesignerActionPropertyItem("Caption", "Caption"));
         sortedActionItems.Add(new DesignerActionPropertyItem("CaptionPosition", "CaptionPosition"));
         sortedActionItems.Add(new DesignerActionPropertyItem("Font", "Font"));
-        sortedActionItems.Add(new DesignerActionPropertyItem("LEDColor", "LEDColor"));
+        sortedActionItems.Add(new DesignerActionPropertyItem("LedColor", "LedColor"));
         sortedActionItems.Add(new DesignerActionPropertyItem("State", "State"));
         sortedActionItems.Add(new DesignerActionPropertyItem("Shape", "Shape"));
         sortedActionItems.Add(new DesignerActionPropertyItem("BooleanState", "BooleanState"));
