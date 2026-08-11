@@ -9,10 +9,11 @@ repository is a demo, it is **not** published as a NuGet package and there is **
 `GeneratePackageOnBuild`, no push script, no setup project, no publish batch. Consumers copy the
 control into their own project.
 
-One solution `src/ControlTest.sln` with exactly one project:
+One solution `src/ControlTest.sln` with exactly two projects:
 
 - `src/ControlTest/ControlTest.csproj`, `OutputType` `WinExe`, `UseWindowsForms`, target framework
-  `net10.0-windows`, `ApplicationIcon` `LED.ico`.
+  `net10.0-windows`, `ApplicationIcon` `LED.ico`, the control and the demo form.
+- `src/ControlTest.Tests/ControlTest.Tests.csproj`, MSTest, added in version 1.0.8.0.
 
 Layout inside `src/ControlTest`:
 
@@ -36,6 +37,21 @@ Layout inside `src/ControlTest`:
 - `LED.ico`: the application icon. `License.txt`: a copy of the license, copied to the output
   directory with `CopyToOutputDirectory=Always`.
 
+Layout inside `src/ControlTest.Tests`:
+
+- `LedTests.cs`: the properties, the defaults, the boolean state, the font that hides the base
+  property, the enumeration values and the designer attribute.
+- `LedPaintTests.cs`: what the control paints. The gradient body, the brightness of the on state,
+  the dominant color channel, the question mark of the unknown state, the corners of the two shapes
+  and the side the caption ends up on.
+- `LedActionListTests.cs`: the smart tag panel, above all that every offered item names a property
+  that really exists.
+- `LedRenderer.cs`: paints a control into a bitmap and counts pixels, the helper both paint tests
+  use. It derives from `Led` to reach the protected `OnPaint`, so no window handle and no message
+  loop is needed anywhere in the tests. It also pins the text rendering hint, otherwise ClearType
+  paints colored fringes around the caption that a pixel counting test mistakes for LED colors.
+- `GlobalUsings.cs`: all usings of the test project.
+
 Repository root: `README.md` (the only user documentation, four lines plus badges), `Changelog.md`,
 `License.txt` (MIT), `.gitattributes` and `.gitignore`. The `.editorconfig` sits one level below in
 `src`. There is no `Updating.md`, no `HowToUse.md`, no screenshots and no `.github` folder.
@@ -46,24 +62,34 @@ Repository root: `README.md` (the only user documentation, four lines plus badge
 dotnet build src/ControlTest.sln
 ```
 
+```powershell
+dotnet test src/ControlTest.sln
+```
+
 - Single target framework `net10.0-windows`, no multi-targeting. `RuntimeIdentifiers` is `win-x64`,
   but nothing in the repository publishes, so the property only matters for a manual
   `dotnet publish`.
-- All build properties live directly in `src/ControlTest/ControlTest.csproj`. There is **no**
-  `Directory.Build.props` in this repository.
+- All build properties live directly in the two `.csproj` files and are duplicated there. There is
+  **no** `Directory.Build.props` in this repository.
 - `TreatWarningsAsErrors` is enabled, so every warning breaks the build, NuGet warnings (`NU****`)
   from restore included. A clean build reports zero warnings, keep it that way.
 - `NU1803` (HTTP source usage during restore) is the one warning suppressed via `NoWarn`. Fix
   warnings instead of extending that list. `NuGetAudit` and `NuGetAuditMode=all` are on, so a
   vulnerable transitive package fails the build too.
-- The only package reference is `GitVersion.MsBuild`. Versions come from it out of the git tags, for
-  example `1.0.8-1` for the first commit after tag `1.0.7`. Never edit a version property or an
-  assembly version by hand.
+- The only package reference of the application is `GitVersion.MsBuild`. Versions come from it out of
+  the git tags, for example `1.0.8-1` for the first commit after tag `1.0.7`. Never edit a version
+  property or an assembly version by hand.
 - Restore needs nuget.org. If a private feed is configured globally on the machine and answers 404
   for public packages, restore fails with `NU1301`. Then build with an explicit source:
   `dotnet build src/ControlTest.sln --source https://api.nuget.org/v3/index.json`.
-- There are no tests. A behaviour change is verified by starting the executable and looking at the
-  form, that is what the whole repository exists for. Never claim a run happened without running it.
+- Tests are MSTest, in the single test project `src/ControlTest.Tests`, which follows the same
+  package set as the sibling repositories: `Microsoft.NET.Test.Sdk`, `MSTest.TestAdapter`,
+  `MSTest.TestFramework`, `coverlet.collector` and `GitVersion.MsBuild`. `dotnet test` runs 20 tests,
+  they need no network, no fixture outside the repository and no screen: the control is painted into
+  a bitmap, never onto a window. A test run leaves the working tree untouched. Never claim a test run
+  happened without running it.
+- Beyond the tests, a behaviour change is verified by starting the executable and looking at the
+  form, that is what the whole repository exists for.
 
 ## Code conventions
 
@@ -115,6 +141,9 @@ Do not silently "clean up" these, they are existing behaviour:
   the caption, not of the LED.
 - **`Caption` is drawn only for `Left` and `Right`.** There is no default branch in that switch, so a
   new enumeration value would silently paint no caption at all.
+- **Without a caption the body fills the whole control.** The lines that shrink the body to a square
+  of the control height sit inside the `if (this.Caption.Length > 0)` block. A 200 by 60 control
+  without a caption therefore paints a flat ellipse across its full width, not a circle.
 - **The duplicated `License.txt`.** One copy lives in the repository root, an identical one in
   `src/ControlTest` next to the code, and only the second is copied to the output directory. Keep
   them in sync if the license ever changes.
