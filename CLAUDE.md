@@ -12,7 +12,7 @@ control into their own project.
 One solution `src/ControlTest.sln` with exactly two projects:
 
 - `src/ControlTest/ControlTest.csproj`, `OutputType` `WinExe`, `UseWindowsForms`, target framework
-  `net10.0-windows`, `ApplicationIcon` `LED.ico`, the control and the demo form.
+  `net11.0-windows`, `ApplicationIcon` `LED.ico`, the control and the demo form.
 - `src/ControlTest.Tests/ControlTest.Tests.csproj`, MSTest, added in version 1.0.8.0.
 
 Layout inside `src/ControlTest`:
@@ -66,7 +66,7 @@ dotnet build src/ControlTest.sln
 dotnet test src/ControlTest.sln
 ```
 
-- Single target framework `net10.0-windows`, no multi-targeting. `RuntimeIdentifiers` is `win-x64`,
+- Single target framework `net11.0-windows`, no multi-targeting. `RuntimeIdentifiers` is `win-x64`,
   but nothing in the repository publishes, so the property only matters for a manual
   `dotnet publish`.
 - All build properties live directly in the two `.csproj` files and are duplicated there. There is

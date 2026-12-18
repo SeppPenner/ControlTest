@@ -1,5 +1,6 @@
 # Change history
 
+* **Version 1.0.9.0 (2026-12-18)** : Updated the NuGet packages and moved to Net 11.0.
 * **Version 1.0.8.0 (2026-08-11)** : Updated nuget packages, moved to Net 10.0, added tests, restored the LED controls on the demo form, fixed the initial LED colors and the designer action list.
 * **Version 1.0.7.0 (2025-01-07)** : Updated Nuget packages, added audit mode, moved to Net9.0.
 * **Version 1.0.6.0 (2024-01-02)** : Updated nuget packages, moved to Net 8.0.
